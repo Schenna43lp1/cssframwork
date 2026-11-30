@@ -1,69 +1,191 @@
 <!doctype html>
-<html lang="de" data-theme="light">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Life CSS – Framework-Demo</title>
+  <meta name="description" content="Interaktive Referenz für Life CSS, ein leichtes CSS-Framework ohne Abhängigkeiten.">
+  <title>Life CSS — Framework-Demo</title>
   <link rel="stylesheet" href="framework.css">
 </head>
 <body>
+  <a class="sr-only" href="#main">Zum Inhalt springen</a>
   <header class="navbar">
     <div class="container navbar-inner">
-      <a class="navbar-brand" href="#top">Life CSS</a>
+      <a class="navbar-brand" href="#top" aria-label="Life CSS Startseite">Life CSS</a>
       <nav class="navbar-links" aria-label="Hauptnavigation">
-        <a href="#komponenten">Komponenten</a><a href="#formulare">Formulare</a><a href="#layout">Layout</a>
-        <a class="btn btn-sm btn-outline" href="#modal-demo">Modal öffnen</a>
+        <a href="#grundlagen">Grundlagen</a>
+        <a href="#komponenten">Komponenten</a>
+        <a href="#formulare">Formulare</a>
+        <a href="README.md">Dokumentation</a>
       </nav>
     </div>
   </header>
-  <main id="top">
-    <section class="demo-hero">
-      <div class="container grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div class="col-span-1 md:col-span-2">
-          <span class="badge badge-primary mb-4">Modernes CSS · keine Abhängigkeiten</span>
-          <h1 class="text-4xl font-bold" style="line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)">Ein kleines Framework.<br><span class="text-brand">Viele gute Grundlagen.</span></h1>
-          <p class="text-secondary text-lg mt-4 max-w-prose">Tokens, responsive Layouts und zugängliche Komponenten – in einer eigenständigen HTML-Datei zum direkten Ausprobieren.</p>
-          <div class="flex wrap gap-3 mt-6"><a href="#komponenten" class="btn btn-primary btn-lg">Komponenten ansehen</a><button type="button" class="btn btn-outline">Sekundäre Aktion</button></div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <span class="badge badge-primary mb-4">CSS only · keine Abhängigkeiten</span>
+        <h1 class="text-4xl font-bold leading-tight">Ein solides Fundament<br><span class="text-brand">für deine Oberfläche.</span></h1>
+        <p class="text-secondary text-lg mt-4 max-w-prose">Life CSS ist ein kleines, mobiles, tokenbasiertes CSS-Framework. Binde eine Datei ein und verwende die Bausteine direkt in deinem HTML.</p>
+        <div class="flex wrap gap-3 mt-6">
+          <a class="btn btn-primary btn-lg" href="#komponenten">Komponenten entdecken</a>
+          <a class="btn btn-outline btn-lg" href="README.md">Schnellstart lesen</a>
+        </div>
+        <div class="flex wrap gap-2 mt-6" aria-label="Framework-Eigenschaften">
+          <span class="badge badge-success">Mobile first</span>
+          <span class="badge badge-info">Cascade Layers</span>
+          <span class="badge badge-secondary">Hell & dunkel</span>
+          <span class="badge badge-warning">Tastaturfokus</span>
         </div>
       </div>
     </section>
-    <section id="layout" class="demo-section container">
-      <h2 class="section-title">Responsive 12-Spalten-Grid</h2>
+
+    <section id="grundlagen" class="section container">
+      <h2 class="heading-section">Grundlagen, die zusammenpassen</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <article class="card"><div class="card-body"><span class="badge badge-success">Layout</span><h3 class="text-lg font-bold mt-3">Mobile first</h3><p class="text-secondary mt-2">Einspaltig auf kleinen Displays, drei Spalten ab 1024 px.</p></div></article>
-        <article class="card"><div class="card-body"><span class="badge badge-warning">Tokens</span><h3 class="text-lg font-bold mt-3">Semantische Farben</h3><p class="text-secondary mt-2">Komponenten nutzen Rollen statt fest codierter Farben.</p></div></article>
-        <article class="card"><div class="card-body"><span class="badge badge-info">A11y</span><h3 class="text-lg font-bold mt-3">Tastaturfreundlich</h3><p class="text-secondary mt-2">Sichtbare Fokusmarkierung und reduzierte Bewegung.</p></div></article>
+        <article class="card"><div class="card-body">
+          <span class="badge badge-primary">01 · Tokens</span>
+          <h3 class="text-xl font-bold mt-3">Semantische Farben</h3>
+          <p class="text-secondary mt-2">Rollen für Text, Flächen, Linien und Hover-Zustände. Passe die Custom Properties an, statt jede Komponente einzeln zu überschreiben.</p>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <span class="badge badge-secondary">02 · Layout</span>
+          <h3 class="text-xl font-bold mt-3">Responsive Bausteine</h3>
+          <p class="text-secondary mt-2">Ein 12-Spalten-Grid, Flex-Helfer und Breakpoints bei 640, 768, 1024 und 1280 Pixeln.</p>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <span class="badge badge-success">03 · Zugriff</span>
+          <h3 class="text-xl font-bold mt-3">Bedienbar gestaltet</h3>
+          <p class="text-secondary mt-2">Sichtbare Tastaturfokusse, Formularzustände, passende semantische Beispiele und reduzierte Animationen.</p>
+        </div></article>
       </div>
     </section>
-    <section id="komponenten" class="demo-section container">
-      <h2 class="section-title">Buttons, Badges & Alerts</h2>
-      <div class="card"><div class="card-body stack">
-        <div class="flex wrap items-center gap-3"><button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><button class="btn btn-outline">Outline</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-danger">Danger</button><button class="btn btn-primary" disabled>Deaktiviert</button></div>
-        <div class="flex wrap gap-2"><span class="badge badge-primary">Primary</span><span class="badge badge-secondary">Secondary</span><span class="badge badge-success">Success</span><span class="badge badge-warning">Warning</span><span class="badge badge-danger">Danger</span><span class="badge badge-info">Info</span></div>
-        <div class="alert alert-info" role="status"><strong>Hinweis:</strong><span>Diese Oberfläche verwendet semantische Design-Tokens.</span></div>
-        <div class="alert alert-success" role="status"><strong>Gespeichert.</strong><span>Deine Änderungen wurden übernommen.</span></div>
-        <div class="alert alert-warning" role="status"><strong>Achtung:</strong><span>Bitte prüfe die eingegebenen Werte.</span></div>
-        <div class="alert alert-danger" role="alert"><strong>Fehler:</strong><span>Die Anfrage konnte nicht abgeschlossen werden.</span></div>
-      </div></div>
+
+    <section id="komponenten" class="section container">
+      <h2 class="heading-section">Buttons, Badges und Meldungen</h2>
+      <article class="card">
+        <div class="card-header">Button-Varianten und Größen</div>
+        <div class="card-body stack">
+          <div class="flex wrap items-center gap-3">
+            <button class="btn btn-primary" type="button">Primary</button>
+            <button class="btn btn-secondary" type="button">Secondary</button>
+            <button class="btn btn-outline" type="button">Outline</button>
+            <button class="btn btn-ghost" type="button">Ghost</button>
+            <button class="btn btn-danger" type="button">Danger</button>
+            <button class="btn btn-primary" type="button" disabled>Deaktiviert</button>
+          </div>
+          <div class="flex wrap items-center gap-3">
+            <button class="btn btn-primary btn-sm" type="button">Klein</button>
+            <button class="btn btn-primary" type="button">Standard</button>
+            <button class="btn btn-primary btn-lg" type="button">Groß</button>
+          </div>
+          <hr class="divider">
+          <div class="flex wrap gap-2" aria-label="Badge-Farbvarianten">
+            <span class="badge badge-primary">Primary</span><span class="badge badge-secondary">Secondary</span>
+            <span class="badge badge-success">Success</span><span class="badge badge-warning">Warning</span>
+            <span class="badge badge-danger">Danger</span><span class="badge badge-info">Info</span>
+          </div>
+          <div class="alert alert-info" role="status"><strong>Hinweis:</strong><span>Eine informative Meldung mit Statusrolle.</span></div>
+          <div class="alert alert-success" role="status"><strong>Gespeichert.</strong><span>Deine Änderungen wurden übernommen.</span></div>
+          <div class="alert alert-warning" role="status"><strong>Achtung:</strong><span>Bitte prüfe die eingegebenen Werte.</span></div>
+          <div class="alert alert-danger" role="alert"><strong>Fehler:</strong><span>Die Anfrage konnte nicht abgeschlossen werden.</span></div>
+        </div>
+        <div class="card-footer text-sm text-muted">Buttons benötigen weiterhin passende HTML-Attribute wie <code>type</code> und einen aussagekräftigen Namen.</div>
+      </article>
     </section>
-    <section id="formulare" class="demo-section container">
-      <h2 class="section-title">Formulare & Validierung</h2>
-      <form class="card" action="#" method="get"><div class="card-body grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="form-group"><label class="label" for="demo-name">Name</label><input class="input" id="demo-name" name="name" placeholder="Alex Beispiel" autocomplete="name"><span class="help-text">Dein Anzeigename.</span></div>
-        <div class="form-group is-valid"><label class="label" for="demo-email">E-Mail · gültig</label><input class="input" id="demo-email" type="email" value="alex@example.com" aria-describedby="email-help"><span class="help-text" id="email-help">Sieht gut aus.</span></div>
-        <div class="form-group is-invalid"><label class="label" for="demo-select">Auswahl · ungültig</label><select class="select" id="demo-select" aria-invalid="true"><option value="">Bitte wählen</option><option>Option A</option><option>Option B</option></select><span class="help-text">Bitte wähle einen Eintrag.</span></div>
-        <div class="form-group"><label class="label" for="demo-message">Nachricht</label><textarea class="textarea" id="demo-message" placeholder="Was möchtest du mitteilen?"></textarea></div>
-        <div class="flex items-center gap-2"><input class="checkbox" type="checkbox" id="demo-check"><label class="label" for="demo-check">Benachrichtigungen erhalten</label></div>
-        <div class="flex items-center gap-2"><input class="radio" type="radio" name="demo-radio" id="demo-radio-1" checked><label class="label" for="demo-radio-1">Option eins</label><input class="radio" type="radio" name="demo-radio" id="demo-radio-2"><label class="label" for="demo-radio-2">Option zwei</label></div>
-      </div><div class="card-footer flex justify-end gap-3"><button class="btn btn-outline" type="reset">Zurücksetzen</button><button class="btn btn-primary" type="submit">Absenden</button></div></form>
+
+    <section id="formulare" class="section container">
+      <h2 class="heading-section">Formulare und Validierung</h2>
+      <form class="card" action="#formulare" method="get">
+        <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="form-group">
+            <label class="label" for="demo-name">Name</label>
+            <input class="input" id="demo-name" name="name" placeholder="Alex Beispiel" autocomplete="name">
+            <span class="help-text">Dein Anzeigename.</span>
+          </div>
+          <div class="form-group is-valid">
+            <label class="label" for="demo-email">E-Mail · gültig</label>
+            <input class="input" id="demo-email" type="email" value="alex@example.com" aria-describedby="email-help">
+            <span class="help-text" id="email-help">Sieht gut aus.</span>
+          </div>
+          <div class="form-group is-invalid">
+            <label class="label" for="demo-select">Auswahl · ungültig</label>
+            <select class="select" id="demo-select" aria-invalid="true" aria-describedby="select-help">
+              <option value="">Bitte wählen</option><option>Option A</option><option>Option B</option>
+            </select>
+            <span class="help-text" id="select-help">Bitte wähle einen Eintrag.</span>
+          </div>
+          <div class="form-group">
+            <label class="label" for="demo-message">Nachricht</label>
+            <textarea class="textarea" id="demo-message" name="message" placeholder="Was möchtest du mitteilen?"></textarea>
+            <span class="help-text">Mehrzeilige Eingabe mit anpassbarer Höhe.</span>
+          </div>
+          <fieldset class="form-group border-strong rounded-md p-4">
+            <legend class="label px-2">Benachrichtigungen</legend>
+            <div class="flex items-center gap-2"><input class="checkbox" type="checkbox" id="demo-check"><label class="label" for="demo-check">E-Mail-Updates erhalten</label></div>
+          </fieldset>
+          <fieldset class="form-group border-strong rounded-md p-4">
+            <legend class="label px-2">Kontakt bevorzugt über</legend>
+            <div class="flex wrap items-center gap-2"><input class="radio" type="radio" name="contact" id="contact-email" checked><label class="label" for="contact-email">E-Mail</label><input class="radio" type="radio" name="contact" id="contact-phone"><label class="label" for="contact-phone">Telefon</label></div>
+          </fieldset>
+        </div>
+        <div class="card-footer flex wrap justify-end gap-3">
+          <button class="btn btn-outline" type="reset">Zurücksetzen</button>
+          <button class="btn btn-primary" type="submit">Absenden</button>
+        </div>
+      </form>
+      <p class="help-text mt-3">Die Validierungsfarben sind visuelle Hinweise. Verknüpfe Fehlermeldungen im Produkt zusätzlich programmatisch und textlich mit dem Feld.</p>
     </section>
-    <section class="demo-section container">
-      <h2 class="section-title">Card mit Kopf- und Fußbereich</h2>
-      <article class="card max-w-prose"><header class="card-header flex items-center justify-between gap-3"><span>Projektstatus</span><span class="badge badge-success">Aktiv</span></header><div class="card-body"><p class="text-secondary">Cards gruppieren zusammengehörige Inhalte und verwenden die aktiven Surface-, Border- und Elevation-Tokens.</p><div class="mt-4"><div class="flex justify-between text-sm mb-2"><span>Fortschritt</span><span>72 %</span></div><progress class="w-full" value="72" max="100" aria-label="Projektfortschritt">72 %</progress></div></div><footer class="card-footer flex justify-between items-center"><span class="text-sm text-muted">Zuletzt aktualisiert: heute</span><button class="btn btn-sm btn-primary">Details</button></footer></article>
+
+    <section class="section container">
+      <h2 class="heading-section">Tabellen und Fortschritt</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Projektübersicht</caption>
+            <thead><tr><th scope="col">Projekt</th><th scope="col">Status</th><th scope="col">Fortschritt</th></tr></thead>
+            <tbody>
+              <tr><td>Designsystem</td><td><span class="badge badge-success">Aktiv</span></td><td>72 %</td></tr>
+              <tr><td>Dokumentation</td><td><span class="badge badge-warning">In Arbeit</span></td><td>45 %</td></tr>
+              <tr><td>Komponenten</td><td><span class="badge badge-info">Geplant</span></td><td>10 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <article class="card">
+          <div class="card-header flex items-center justify-between gap-3"><span>Projektstatus</span><span class="badge badge-success">Aktiv</span></div>
+          <div class="card-body">
+            <p class="text-secondary">Progress- und Tabellenkomponenten skalieren in schmalen Ansichten ohne JavaScript.</p>
+            <div class="flex justify-between text-sm mt-5 mb-2"><span>Fortschritt</span><span>72 %</span></div>
+            <progress class="progress" value="72" max="100" aria-label="Projektfortschritt">72 %</progress>
+          </div>
+          <div class="card-footer flex justify-between items-center"><span class="text-sm text-muted">Zuletzt aktualisiert: heute</span><a class="btn btn-sm btn-primary" href="#top">Details</a></div>
+        </article>
+      </div>
     </section>
-    <footer class="demo-section container border" style="border-width:1px 0 0;padding-block:2rem"><p class="text-sm text-muted">Life CSS Demo · System-Schriften · Cascade Layers · Breakpoints: 640 / 768 / 1024 / 1280 px</p></footer>
+
+    <section class="section container">
+      <h2 class="heading-section">CSS-only Modal-Grundgerüst</h2>
+      <p class="text-secondary mb-4">Das Beispiel nutzt den URL-Hash als Zustand. Für Fokusfalle, Escape-Taste und echtes Dialogverhalten sollte ein natives <code>&lt;dialog&gt;</code> mit JavaScript verwendet werden.</p>
+      <a class="btn btn-outline" href="#modal-demo">Modal öffnen</a>
+    </section>
+
+    <footer class="section container border" style="border-width:1px 0 0">
+      <div class="flex wrap justify-between gap-4">
+        <p class="text-sm text-muted">Life CSS · Version 1.0.0 · Cascade Layers · Breakpoints 640 / 768 / 1024 / 1280 px</p>
+        <a class="text-sm text-brand" href="README.md">Dokumentation und Anpassung</a>
+      </div>
+    </footer>
   </main>
-  <section id="modal-demo" class="modal" aria-label="Beispiel-Modal"><div class="backdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><a class="modal-close" href="#top" aria-label="Modal schließen">×</a><h2 id="modal-title" class="text-xl font-bold">CSS-only Modal</h2><p class="text-secondary mt-3">Dieses Beispiel öffnet sich über <code>:target</code> und benötigt kein JavaScript.</p><p class="mt-5"><a class="btn btn-primary" href="#top">Schließen</a></p></div></section>
+
+  <section id="modal-demo" class="modal" aria-label="Beispiel-Modal">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <a class="modal-close" href="#top" aria-label="Modal schließen">×</a>
+      <h2 id="modal-title" class="text-xl font-bold">CSS-only Modal</h2>
+      <p class="text-secondary mt-3">Dieses Demo öffnet sich über <code>:target</code>, benötigt kein JavaScript und ist kein vollständiger Ersatz für ein natives Dialogelement.</p>
+      <p class="mt-5"><a class="btn btn-primary" href="#top">Schließen</a></p>
+    </div>
+  </section>
 </body>
 </html>

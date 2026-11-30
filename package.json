@@ -1,0 +1,28 @@
+{
+  "name": "life-css-framework",
+  "version": "1.0.0",
+  "description": "A dependency-free, mobile-first CSS framework.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/Schenna43lp1/cssframwork#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Schenna43lp1/cssframwork.git"
+  },
+  "style": "./dist/life-css.css",
+  "jsdelivr": "./dist/life-css.css",
+  "unpkg": "./dist/life-css.css",
+  "files": [
+    "dist/life-css.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs"
+  },
+  "keywords": [
+    "css",
+    "css-framework",
+    "design-system",
+    "no-dependencies"
+  ]
+}
